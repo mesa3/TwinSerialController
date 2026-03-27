@@ -13,6 +13,9 @@ namespace UnityEngine
             this.y = y;
         }
 
+        public static Vector2 Min(Vector2 a, Vector2 b) => new Vector2(Math.Min(a.x, b.x), Math.Min(a.y, b.y));
+        public static Vector2 Max(Vector2 a, Vector2 b) => new Vector2(Math.Max(a.x, b.x), Math.Max(a.y, b.y));
+
         public float magnitude => (float)Math.Sqrt(x * x + y * y);
         public Vector2 normalized
         {
@@ -48,6 +51,9 @@ namespace UnityEngine
             return value;
         }
 
+        public static float Max(float a, float b) => Math.Max(a, b);
+        public static float Min(float a, float b) => Math.Min(a, b);
+
         public static float Cos(float f) => (float)Math.Cos(f);
         public static float Sin(float f) => (float)Math.Sin(f);
     }
@@ -79,5 +85,37 @@ namespace UnityEngine
     {
         public static Quaternion Euler(Vector3 euler) => new Quaternion();
         public static Vector3 operator *(Quaternion rotation, Vector3 point) => point;
+    }
+
+    public struct Rect
+    {
+        public float x;
+        public float y;
+        public float width;
+        public float height;
+
+        public float xMin => x;
+        public float yMin => y;
+        public float xMax => x + width;
+        public float yMax => y + height;
+
+        public Vector2 min => new Vector2(xMin, yMin);
+        public Vector2 max => new Vector2(xMax, yMax);
+
+        public Rect(float x, float y, float width, float height)
+        {
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+        }
+
+        public Rect(Vector2 position, Vector2 size)
+        {
+            this.x = position.x;
+            this.y = position.y;
+            this.width = size.x;
+            this.height = size.y;
+        }
     }
 }
