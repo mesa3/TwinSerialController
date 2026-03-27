@@ -81,7 +81,13 @@ namespace ToySerialController.Device.OutputTarget
                 _client.Client.Bind(new IPEndPoint(IPAddress.Any, 0));
 
                 var ipAddress = default(IPAddress);
-                var port = int.Parse(PortText.val);
+                if (!int.TryParse(PortText.val, out var port) || port < 1 || port > 65535)
+                {
+                    SuperController.LogError($"Invalid port: {PortText.val}");
+                    StopUdp();
+                    return;
+                }
+
                 if (IPAddress.TryParse(IpText.val, out ipAddress))
                     _client.Connect(ipAddress, port);
                 else
