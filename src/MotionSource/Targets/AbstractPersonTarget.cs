@@ -150,18 +150,18 @@ namespace ToySerialController.MotionSource
         private bool UpdateAutoTarget(IMotionSourceReference reference)
         {
             var bestPick = default(Func<IMotionSourceReference, bool>);
-            var bestDistance = float.MaxValue;
+            var bestDistanceSq = float.MaxValue;
 
             foreach (var targetName in _enabledAutoTargets)
             {
                 var target = _autoTargets[targetName];
                 if (target(reference))
                 {
-                    var distance = Vector3.Distance(reference.Position, Position);
-                    if (distance < bestDistance)
+                    var distanceSq = (reference.Position - Position).sqrMagnitude;
+                    if (distanceSq < bestDistanceSq)
                     {
                         bestPick = target;
-                        bestDistance = distance;
+                        bestDistanceSq = distanceSq;
                     }
                 }
             }
