@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <Compile Include="../src/Utils/MathUtils.cs" Link="MathUtils.cs" />
+    <Compile Include="../lib/vam-curve-editor/Utils/MathUtils.cs" Link="CurveEditorMathUtils.cs" />
+    <Compile Include="../lib/vam-curve-editor/Utils/Matrix2x3.cs" Link="Matrix2x3.cs" />
   </ItemGroup>
 
 </Project>
